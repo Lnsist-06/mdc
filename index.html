@@ -38,10 +38,11 @@ button { cursor: pointer; }
 
 /* 手机竖屏锁定时：整个 body 自己转 90°，永远以横屏铺满屏幕（学参考游戏）。
    body 一旦 transform，里面所有 fixed 元素（封面/画布/摇杆/弹层）都跟着转，
-   不用逐个改。JS 会把像素宽高与 left 写死，避免全屏/地址栏收放露出黑边。 */
+   不用逐个改。JS 会把像素宽高与 left 写死，避免全屏/地址栏收放露出黑边。
+   注意：转置后 CSS 的 vw/vh 仍是竖屏口径，尺寸一律用 --app-w/--app-h（已按转置换轴）。 */
 body.rot90 {
-  position: fixed; left: 100vw; top: 0;
-  width: 100vh; height: 100vw; margin: 0;
+  position: fixed; left: var(--app-h, 100vw); top: 0;
+  width: var(--app-w, 100vh); height: var(--app-h, 100vw); margin: 0;
   -webkit-transform-origin: 0 0;
   transform-origin: 0 0;
   -webkit-transform: rotate(90deg);
@@ -54,9 +55,12 @@ body.rot90 #app { width: 100%; height: 100%; }
 /* ---------------- 菜单 ---------------- */
 #menu {
   overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
+  align-items: center; justify-content: center;
   background: linear-gradient(180deg, #cfeaff 0%, #e6dcff 32%, #ffe1ec 66%, #fff2d8 100%);
 }
+/* 只有选中时才显示：#menu 的 ID 权重高于 .screen{display:none}，
+   不显式关掉的话进游戏后封面会一直盖在画面上。 */
+#menu.active { display: flex; }
 .menu-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .home-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .menu-bg span {
@@ -558,8 +562,8 @@ body.touch .leave-btn { top: 0; right: 0; bottom: auto; left: auto; padding: 6px
 body.touch .minimap { width: 84px; height: 84px; bottom: 110px; right: 18px; }
 
 /* ---------------- 封面：左角色 + 右三按钮 ---------------- */
-.home-card { max-width: 1080px; width: min(1080px, 96vw); margin: 0; padding: 20px 26px; }
-.home-layout { display: grid; grid-template-columns: minmax(300px, .95fr) minmax(340px, 1.05fr); gap: 26px; align-items: center; min-height: 0; height: min(440px, 74vh); }
+.home-card { max-width: 1080px; width: min(1080px, calc(var(--app-w, 100vw) * .96)); margin: 0; padding: 20px 26px; }
+.home-layout { display: grid; grid-template-columns: minmax(300px, .95fr) minmax(340px, 1.05fr); gap: 26px; align-items: center; min-height: 0; height: min(440px, calc(var(--app-h, 100vh) * .74)); }
 
 .home-hero {
   position: relative; min-height: 0; height: 100%; border-radius: 32px; overflow: hidden;
@@ -755,7 +759,7 @@ body.touch .minimap { width: 84px; height: 84px; bottom: 110px; right: 18px; }
   .menu-footer { gap: 8px; font-size: 10px; }
   .game-menu-actions { grid-template-columns: 1fr 1fr; }
 }
-body.touch #menu .menu-card { margin: 6px auto; padding: 12px 16px; max-width: 98vw; }
+body.touch #menu .menu-card { margin: 6px auto; padding: 12px 16px; max-width: calc(var(--app-w, 100vw) * .98); }
 body.touch #menu .home-layout { gap: 12px; }
 body.touch #menu .game-title { font-size: clamp(38px, 5.5vw, 64px); -webkit-text-stroke-width: 2.5px; }
 body.touch #menu .home-btn .home-emoji { width: 46px; height: 46px; font-size: 23px; }
