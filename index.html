@@ -565,11 +565,10 @@ body.layout-editing .look-zone { pointer-events: none !important; }
 @keyframes rotateHint { 0%,100% { transform: rotate(0); } 50% { transform: rotate(90deg); } }
 
 body.touch .hint-bar { display: none; }
-/* 手机端 HUD 放大：左上/右上/中间都放大，看得清 */
-body.touch .hud-top-left, body.touch .hud-top-right, body.touch .hud-top-center { transform: scale(1.75); }
-body.touch .hud-top-left { transform-origin: top left; }
-body.touch .hud-top-right { transform-origin: top right; }
-body.touch .hud-top-center { transform: translateX(-50%) scale(1.75); transform-origin: top center; }
+/* 手机端上方 HUD 恢复上一版尺寸：不再整体放大，避免挡住画面 */
+body.touch .hud-top-left, body.touch .hud-top-right { transform: none; }
+body.touch .hud-top-center { transform: translateX(-50%); }
+body.touch .hud-top-left, body.touch .hud-top-right, body.touch .hud-top-center { transform-origin: initial; }
 body.touch .leave-btn { top: 0; right: 0; bottom: auto; left: auto; padding: 6px 10px; font-size: 10px; }
 body.touch .minimap { width: 84px; height: 84px; bottom: 110px; right: 18px; }
 
@@ -958,7 +957,7 @@ body.rot90 .hud-top-left, body.rot90 .hud-top-right, body.rot90 .hud-top-center 
          版本号：每次版本更新只改下面这一处（如 v1.0.0 → v1.0.1），
          重新打包后封面右下角就会显示新版本号，方便确认是否更新。
          ============================================================ -->
-    <div class="version-tag" id="versionTag">v1.1.6</div>
+    <div class="version-tag" id="versionTag">v1.1.7</div>
   </section>
 
   <!-- 多人联机配置：先连服务器，连接成功后进衣柜 -->
