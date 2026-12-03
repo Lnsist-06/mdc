@@ -61,6 +61,20 @@ body.rot90 #app { width: 100%; height: 100%; }
 /* 只有选中时才显示：#menu 的 ID 权重高于 .screen{display:none}，
    不显式关掉的话进游戏后封面会一直盖在画面上。 */
 #menu.active { display: flex; }
+/* 封面右下角版本号：糖果胶囊，不挡点击 */
+.version-tag {
+  position: absolute; right: 16px; bottom: 12px; z-index: 3;
+  padding: 5px 12px; border-radius: 999px; pointer-events: none;
+  font-size: 12px; font-weight: 800; letter-spacing: .5px;
+  color: #b183a5; background: rgba(255,255,255,.72);
+  border: 1.5px solid rgba(255,255,255,.9);
+  box-shadow: 0 3px 10px rgba(190,120,160,.18);
+}
+body.rot90 .version-tag {
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  font-size: 11px; padding: 4px 10px;
+}
 .menu-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .home-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .menu-bg span {
@@ -882,6 +896,11 @@ body.rot90 .custom-labels { grid-template-columns: 1fr 1fr; }
         </div>
       </div>
     </div>
+    <!-- ============================================================
+         版本号：每次版本更新只改下面这一处（如 v1.0.0 → v1.0.1），
+         重新打包后封面右下角就会显示新版本号，方便确认是否更新。
+         ============================================================ -->
+    <div class="version-tag" id="versionTag">v1.0.0</div>
   </section>
 
   <!-- 多人联机配置：先连服务器，连接成功后进衣柜 -->
